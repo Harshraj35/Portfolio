@@ -17,7 +17,7 @@ document.addEventListener('mousemove', (e) => {
 
 // Typing Effect
 const typingText = document.querySelector('.typing-text');
-const roles = ["Software Developer", "Data Science Student", "Machine Learning Enthusiast", "Problem Solver"];
+const roles = ["Data Science Student", "Backend Developer", "Machine Learning Enthusiast", "Problem Solver"];
 let roleIndex = 0;
 let charIndex = 0;
 let isDeleting = false;

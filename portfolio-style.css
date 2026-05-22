@@ -968,10 +968,204 @@ body.light-theme .progress-bar {
   color: var(--bg-color);
 }
 
+/* ---- Skills Badges (Updated) ---- */
+.skill-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.skill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--glass-border);
+  padding: 0.5rem 1rem;
+  border-radius: 30px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-main);
+  transition: var(--transition);
+}
+
+body.light-theme .skill-badge {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.skill-badge i {
+  color: var(--neon-primary);
+  font-size: 0.95rem;
+  transition: var(--transition);
+  text-shadow: 0 0 5px var(--neon-glow);
+}
+
+.skill-badge:hover {
+  transform: translateY(-3px);
+  border-color: var(--neon-primary);
+  box-shadow: 0 0 15px var(--neon-glow);
+  background: rgba(0, 240, 255, 0.05);
+}
+
+.skill-badge:hover i {
+  transform: scale(1.1);
+}
+
+/* ---- Journey Layout (Updated) ---- */
+.journey-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+}
+
+.journey-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.column-title {
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-main);
+  border-bottom: 2px solid var(--glass-border);
+  padding-bottom: 0.8rem;
+}
+
+.neon-icon-small {
+  font-size: 1.5rem;
+  color: var(--neon-primary);
+  text-shadow: 0 0 8px var(--neon-glow);
+}
+
+.journey-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  position: relative;
+  padding-left: 1.5rem;
+  border-left: 2px dashed var(--glass-border);
+}
+
+.journey-timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -2px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--neon-primary), var(--neon-secondary));
+  opacity: 0.6;
+}
+
+.timeline-card {
+  position: relative;
+  padding: 1.8rem;
+}
+
+.timeline-card::before {
+  content: '';
+  position: absolute;
+  left: -2.05rem;
+  top: 2.2rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--neon-primary);
+  box-shadow: 0 0 8px var(--neon-glow);
+  border: 3px solid var(--bg-color);
+  z-index: 2;
+  transition: var(--transition);
+}
+
+.timeline-card:hover::before {
+  background: var(--neon-secondary);
+  box-shadow: 0 0 12px rgba(255, 0, 60, 0.8);
+}
+
+.score-badge {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  background: rgba(0, 240, 255, 0.08);
+  border: 1px solid rgba(0, 240, 255, 0.2);
+  color: var(--neon-primary);
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin: 0.6rem 0;
+}
+
+body.light-theme .score-badge {
+  background: rgba(0, 102, 255, 0.08);
+  border-color: rgba(0, 102, 255, 0.2);
+  color: var(--neon-primary);
+}
+
+.timeline-card h3 {
+  font-size: 1.3rem;
+  color: var(--text-main);
+}
+
+.timeline-card h4 {
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+  font-weight: 500;
+}
+
+.timeline-card .details {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-top: 0.8rem;
+}
+
+/* ---- Milestone List ---- */
+.milestone-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+  margin-top: 1rem;
+}
+
+.milestone-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.neon-icon-bullet {
+  color: var(--neon-primary);
+  font-size: 1.1rem;
+  margin-top: 4px;
+  text-shadow: 0 0 5px var(--neon-glow);
+}
+
+.milestone-list strong {
+  display: block;
+  font-size: 1.05rem;
+  color: var(--text-main);
+}
+
+.provider {
+  display: inline-block;
+  font-size: 0.85rem;
+  color: var(--neon-secondary);
+  font-weight: 600;
+  margin-top: 0.2rem;
+}
+
 /* ---- Media Queries ---- */
 @media screen and (max-width: 992px) {
-  .about-content, .contact-wrapper {
+  .about-content, .contact-wrapper, .journey-grid {
     grid-template-columns: 1fr;
+  }
+  
+  .journey-grid {
+    gap: 2.5rem;
   }
   
   .timeline::after { left: 30px; }
